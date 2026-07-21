@@ -1,0 +1,10 @@
+# Serverless Framework output
+.serverless/
+node_modules/
+
+# Local credentials and SSH keys
+*.pem
+.env
+
+# Editor files
+.vscode/

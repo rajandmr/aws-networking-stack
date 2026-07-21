@@ -1,0 +1,9 @@
+Resources:
+  GeneratedKeyPair:
+    Type: AWS::EC2::KeyPair
+    Properties:
+      KeyName: aws-networking-keypair
+      KeyType: rsa
+      Tags:
+        - Key: Name
+          Value: aws-networking-keypair

@@ -1,0 +1,40 @@
+Resources:
+  PrivateHostedZone:
+    Type: AWS::Route53::HostedZone
+    Properties:
+      Name: corp.com
+      HostedZoneConfig:
+        Comment: Private DNS zone for the aws-networking VPC.
+      VPCs:
+        - VPCId: !Ref NetworkingVpc
+          VPCRegion: !Ref AWS::Region
+
+  BastionDnsRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref PrivateHostedZone
+      Name: bastion.corp.com.
+      Type: A
+      TTL: "60"
+      ResourceRecords:
+        - !GetAtt BastionHost.PrivateIp
+
+  PrivateHostAz1DnsRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref PrivateHostedZone
+      Name: app-az1.corp.com.
+      Type: A
+      TTL: "60"
+      ResourceRecords:
+        - !GetAtt PrivateHostAz1.PrivateIp
+
+  PrivateHostAz2DnsRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref PrivateHostedZone
+      Name: app-az2.corp.com.
+      Type: A
+      TTL: "60"
+      ResourceRecords:
+        - !GetAtt PrivateHostAz2.PrivateIp

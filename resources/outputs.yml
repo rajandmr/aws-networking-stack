@@ -1,0 +1,32 @@
+Outputs:
+  VpcId:
+    Description: VPC identifier.
+    Value: !Ref NetworkingVpc
+
+  BastionPublicIp:
+    Description: Public IP address of the bastion host.
+    Value: !GetAtt BastionHost.PublicIp
+
+  KeyPairId:
+    Description: Generated EC2 key pair ID. Its private material is stored in Parameter Store.
+    Value: !Ref GeneratedKeyPair
+
+  KeyPairSsmParameter:
+    Description: Encrypted SSM Parameter Store path containing the generated private key.
+    Value: !Sub /ec2/keypair/${GeneratedKeyPair}
+
+  BastionPrivateDns:
+    Description: Private DNS name for the bastion host.
+    Value: bastion.corp.com
+
+  PrivateHostAz1Dns:
+    Description: Private DNS name for the first private host.
+    Value: app-az1.corp.com
+
+  PrivateHostAz2Dns:
+    Description: Private DNS name for the second private host.
+    Value: app-az2.corp.com
+
+  PrivateHostedZoneId:
+    Description: Route 53 private hosted zone identifier.
+    Value: !Ref PrivateHostedZone

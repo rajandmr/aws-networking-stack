@@ -1,0 +1,17 @@
+service: aws-networking
+frameworkVersion: "3"
+
+provider:
+  name: aws
+  stage: dev
+  region: us-east-1
+
+resources:
+  - ${file(resources/parameters.yml)}
+  - ${file(resources/key-pair.yml)}
+  - ${file(resources/network.yml)}
+  - ${file(resources/routes.yml)}
+  - ${file(resources/security-groups.yml)}
+  - ${file(resources/instances.yml)}
+  - ${file(resources/dns.yml)}
+  - ${file(resources/outputs.yml)}

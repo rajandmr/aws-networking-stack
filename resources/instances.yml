@@ -1,0 +1,57 @@
+Resources:
+  BastionHost:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref AmazonLinux2023Ami
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref GeneratedKeyPair
+      SubnetId: !Ref PublicSubnetAz1
+      SecurityGroupIds:
+        - !Ref BastionSecurityGroup
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            Encrypted: true
+            VolumeSize: 8
+            VolumeType: gp3
+      Tags:
+        - Key: Name
+          Value: aws-networking-bastion
+
+  PrivateHostAz1:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref AmazonLinux2023Ami
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref GeneratedKeyPair
+      SubnetId: !Ref PrivateSubnetAz1
+      SecurityGroupIds:
+        - !Ref PrivateInstanceSecurityGroup
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            Encrypted: true
+            VolumeSize: 8
+            VolumeType: gp3
+      Tags:
+        - Key: Name
+          Value: aws-networking-private-az1
+
+  PrivateHostAz2:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref AmazonLinux2023Ami
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref GeneratedKeyPair
+      SubnetId: !Ref PrivateSubnetAz2
+      SecurityGroupIds:
+        - !Ref PrivateInstanceSecurityGroup
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            Encrypted: true
+            VolumeSize: 8
+            VolumeType: gp3
+      Tags:
+        - Key: Name
+          Value: aws-networking-private-az2
